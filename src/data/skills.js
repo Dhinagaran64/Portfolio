@@ -94,12 +94,12 @@ export const skillGroups = [
     eyebrow: "04",
     description: "Infrastructure for storage and delivery.",
     items: [
-      { name: "AWS S3", icon: Cloud, desc: "Object storage for media and documents." },
+      { name: "AWS", icon: Cloud, desc: "Object storage for media and documents." },
     ],
   },
   {
     id: "devops",
-    title: "DevOps",
+    title: "DevOps & Tools",
     eyebrow: "05",
     description: "Shipping, versioning, and collaboration tooling.",
     items: [

@@ -8,8 +8,8 @@ export default function Contact() {
   const cards = [
     { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
     { icon: MapPin, label: "Location", value: profile.location },
-    { icon: Linkedin, label: "LinkedIn", value: "/in/yourusername", href: profile.linkedin },
-    { icon: Github, label: "GitHub", value: "/yourusername", href: profile.github },
+    { icon: Linkedin, label: "LinkedIn", value: "/dhinagaran-r-330168259", href: profile.linkedin },
+    { icon: Github, label: "GitHub", value: "/Dhinagaran", href: profile.github },
   ];
 
   return (

@@ -1,30 +1,35 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, CheckCircle2 } from "lucide-react";
+import { Send, CheckCircle2, XCircle } from "lucide-react";
 import { profile } from "../../data/profile";
 
 const initialForm = { name: "", email: "", message: "" };
 
 export default function ContactForm() {
   const [form, setForm] = useState(initialForm);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
   const handleChange = (e) => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${form.name}`);
-    const body = encodeURIComponent(
-      `${form.message}\n\n— ${form.name} (${form.email})`
-    );
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setSent(true);
-    setTimeout(() => {
-      setSent(false);
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      setStatus("sent");
       setForm(initialForm);
-    }, 3500);
+    } catch {
+      setStatus("error");
+    } finally {
+      setTimeout(() => setStatus("idle"), 3500);
+    }
   };
 
   return (
@@ -37,20 +42,34 @@ export default function ContactForm() {
       className="glass-panel glow-border relative overflow-hidden rounded-3xl p-6 sm:p-8"
     >
       <AnimatePresence>
-        {sent && (
+        {(status === "sent" || status === "error") && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-surface/95 backdrop-blur-sm"
           >
-            <CheckCircle2 size={36} className="text-accent" />
-            <p className="font-display text-lg font-semibold text-text-primary">
-              Opening your mail client…
-            </p>
-            <p className="max-w-xs text-center text-sm text-text-muted">
-              If nothing opens, email me directly at {profile.email}
-            </p>
+            {status === "sent" ? (
+              <>
+                <CheckCircle2 size={36} className="text-accent" />
+                <p className="font-display text-lg font-semibold text-text-primary">
+                  Message sent!
+                </p>
+                <p className="max-w-xs text-center text-sm text-text-muted">
+                  Thanks for reaching out — I'll get back to you soon.
+                </p>
+              </>
+            ) : (
+              <>
+                <XCircle size={36} className="text-warm" />
+                <p className="font-display text-lg font-semibold text-text-primary">
+                  Something went wrong
+                </p>
+                <p className="max-w-xs text-center text-sm text-text-muted">
+                  Please email me directly at {profile.email}
+                </p>
+              </>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
@@ -110,10 +129,11 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-mono text-sm font-medium text-canvas transition-transform hover:-translate-y-0.5"
+        disabled={status === "sending"}
+        className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-mono text-sm font-medium text-canvas transition-transform hover:-translate-y-0.5 disabled:opacity-60"
       >
         <Send size={15} />
-        Send Message
+        {status === "sending" ? "Sending…" : "Send Message"}
       </button>
     </motion.form>
   );

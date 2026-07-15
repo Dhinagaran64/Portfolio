@@ -49,8 +49,8 @@ export const profile = {
   role: "Backend Developer",
   location: "Bangalore, India",
   email: "dhinagaranr64@gmail.com",
-  github: "https://github.com/yourusername",
-  linkedin: "https://linkedin.com/in/yourusername",
+  github: "https://github.com/Dhinagaran64",
+  linkedin: "https://www.linkedin.com/in/dhinagaran-r-330168259",
   resumeUrl: "/resume.pdf",
   experienceYears: "3+",
   rotatingRoles: [
