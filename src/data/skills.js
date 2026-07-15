@@ -14,6 +14,7 @@ import {
   GitCommitHorizontal,
   Github,
   Send,
+  Wallet
 } from "lucide-react";
 
 /**
@@ -60,7 +61,7 @@ export const skillGroups = [
       { name: "REST APIs", icon: Network, desc: "Versioned, documented APIs for internal & partner use." },
       { name: "Multi-Tenant Architecture", icon: Building2, desc: "Isolated tenant data models at scale." },
       { name: "MVC", icon: GitBranch, desc: "Structured, maintainable application architecture." },
-      { name: "Stripe Payment Gateway", icon: CreditCard, desc: "Integrated secure payment processing, subscriptions, and webhook-based billing workflows." },
+      { name: "Stripe Payment Gateway", icon: Wallet, desc: "Integrated secure payment processing, subscriptions, and webhook-based billing workflows." },
     ],
   },
   {
