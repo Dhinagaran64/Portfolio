@@ -1,0 +1,47 @@
+export const experience = [
+  {
+    id: "exp-3",
+    role: "Backend Developer",
+    company: "HeyCX",
+    initials: "HC",
+    duration: "2023 — Present",
+    location: "Bangalore, India",
+    achievements: [
+      "Architected the core lead-management API powering HeyCX's enterprise call-analytics platform.",
+      "Integrated AssemblyAI transcription and Claude-based summarization into the call pipeline, cutting manual review time significantly.",
+      "Designed Redis-backed queues to process high-volume call events without blocking primary request threads.",
+      "Built role-based access control shared across multiple enterprise tenant workspaces.",
+    ],
+    tech: ["Laravel", "MySQL", "Redis", "AssemblyAI", "Anthropic Claude", "Docker"],
+  },
+  {
+    id: "exp-2",
+    role: "Backend Developer",
+    company: "Ektie CRM",
+    initials: "EK",
+    duration: "2022 — 2023",
+    location: "Bangalore, India",
+    achievements: [
+      "Built a multi-tenant CRM SaaS from the ground up with isolated data boundaries per customer.",
+      "Implemented Stripe subscription billing, including plan upgrades, proration, and webhook reconciliation.",
+      "Developed a custom workflow-automation engine allowing customers to configure trigger-based actions.",
+      "Shipped analytics dashboards summarizing pipeline and revenue data via REST endpoints.",
+    ],
+    tech: ["Laravel", "PHP", "MySQL", "Stripe", "REST APIs", "AWS S3"],
+  },
+  {
+    id: "exp-1",
+    role: "Backend Developer",
+    company: "KT School",
+    initials: "KT",
+    duration: "2021 — 2022",
+    location: "Bangalore, India",
+    achievements: [
+      "Delivered a Learning Management System supporting course creation, enrolment, and progress tracking.",
+      "Implemented role-based access for students, instructors, and administrators.",
+      "Optimized MySQL schema and queries to support growing concurrent course usage.",
+      "Set up Git-based branching workflow and code review process for a small engineering team.",
+    ],
+    tech: ["Laravel", "PHP", "MySQL", "Bootstrap", "jQuery", "Git"],
+  },
+];
