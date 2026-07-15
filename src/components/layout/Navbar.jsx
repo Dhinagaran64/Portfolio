@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Terminal } from "lucide-react";
 import { navLinks } from "../../data/nav";
@@ -9,7 +9,15 @@ import ThemeToggle from "../ui/ThemeToggle";
 
 export default function Navbar({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const activeId = useActiveSection(navLinks.map((l) => l.id));
+
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", handler, { passive: true });
+    handler();
+    return () => window.removeEventListener("scroll", handler);
+  }, []);
 
   const handleNav = (id) => {
     scrollToId(id);
@@ -19,7 +27,14 @@ export default function Navbar({ theme, onToggleTheme }) {
   return (
     <header className="fixed top-0 left-0 z-40 w-full">
       <div className="mx-auto mt-3 max-w-6xl px-4 sm:px-6">
-        <nav className="glass-panel flex items-center justify-between rounded-2xl px-4 py-3 shadow-lg shadow-black/20 sm:px-5">
+        <nav
+          className={cn(
+            "flex items-center justify-between rounded-2xl border px-4 py-3 backdrop-blur-xl transition-all duration-300 sm:px-5",
+            scrolled
+              ? "border-border-strong bg-surface/90 shadow-xl shadow-black/30"
+              : "border-border bg-surface/40 shadow-lg shadow-black/10"
+          )}
+        >
           <button
             onClick={() => scrollToId("hero")}
             className="flex items-center gap-2 font-display text-sm font-semibold tracking-tight text-text-primary"

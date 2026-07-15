@@ -31,17 +31,17 @@
 }
 
 :root[data-theme="light"] {
-  --color-canvas: #f6f7f9;
-  --color-surface: #ffffff;
-  --color-elevated: #ffffff;
-  --color-elevated-2: #e8eaee;
+  --color-canvas: #dfe2e7;
+  --color-surface: #eaecf0;
+  --color-elevated: #e2e5ea;
+  --color-elevated-2: #d2d6dd;
 
-  --color-text-primary: #10151f;
+  --color-text-primary: #12161f;
   --color-text-secondary: #454f5f;
-  --color-text-muted: #757f8f;
+  --color-text-muted: #6b7688;
 
-  --color-border: rgba(16, 21, 31, 0.1);
-  --color-border-strong: rgba(16, 21, 31, 0.18);
+  --color-border: rgba(16, 21, 31, 0.12);
+  --color-border-strong: rgba(16, 21, 31, 0.22);
 }
 
 * {
@@ -153,7 +153,7 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(120deg, #f3fbfa 0%, #5eead4 55%, #f5a524 105%);
+  background: linear-gradient(120deg, #f4a005 0%, #5eead4 55%, #f5a524 105%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
